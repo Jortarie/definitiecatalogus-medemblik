@@ -1,0 +1,122 @@
+/* =====================================================================
+   BRONTABELLEN
+   Opmaak van de originele tabellenbestanden (MensCentraal en PDC),
+   overgenomen en alleen bijgesteld voor leesbaarheid:
+   - tekst 15px, regelafstand 1.5, betekeniskolom ongeveer 60-70 tekens;
+   - sleutelregels houden hun kleur, maar lichter, zodat de tekst erop
+     even goed leesbaar is als op wit;
+   - kolomnamen breken niet midden in een woord af;
+   - lange waardenlijsten in twee kolommen.
+   Alles staat onder .bt-view, zodat de andere tabbladen er niets van merken.
+   ===================================================================== */
+.bt-view{display:none;flex:1 1 0;min-height:0;flex-direction:column;background:#fff;
+  --ink:#002E56;--muted:#4D6378;--blauw:#005496;--line:#D5DEE7;--side:#F5F7FA;
+  --key:#E8F5ED;--ext:#FDEEE5;--old:#F7E6F2;
+  color:var(--ink);font-size:15px;line-height:1.5}
+.bt-view.active{display:flex}
+.bt-view [hidden]{display:none !important}
+.bt-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Keuzescherm ---------- */
+.bt-kies{flex:1 1 auto;overflow-y:auto;padding:40px 48px}
+.bt-kies h1{font-size:32px;font-weight:700;line-height:1.2;margin:0 0 16px;color:var(--ink)}
+.bt-kies>p{margin:0 0 20px;max-width:72ch}
+.bt-opties{list-style:none;margin:0;padding:0;max-width:72ch}
+.bt-opties li{margin:0 0 16px}
+.bt-optie{font:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer;color:var(--blauw);text-decoration:underline;text-underline-offset:3px}
+.bt-optie:hover{color:var(--ink)}
+.bt-ds{display:block;color:var(--muted)}
+.bt-fout{color:#8E1770;margin-top:24px}
+
+/* ---------- Indeling ---------- */
+.bt-wrap{flex:1 1 0;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}
+.bt-zij{display:flex;flex-direction:column;min-height:0;background:var(--side);border-right:1px solid var(--line)}
+.bt-zij-top{flex:0 0 auto;padding:18px 20px 10px;border-bottom:1px solid var(--line)}
+.bt-lijst{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 32px}
+.bt-inhoud{min-height:0;overflow-y:auto;scroll-padding-top:16px;padding:32px 48px 80px}
+.bt-inhoud>div{max-width:1040px}
+
+/* ---------- Zijbalk ---------- */
+.bt-bronnen{display:flex;gap:20px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.bt-bronnen label,.bt-zoekin label{position:relative;cursor:pointer}
+.bt-bronnen input,.bt-zoekin input{position:absolute;opacity:0;pointer-events:none}
+.bt-bronnen span{display:block;padding:2px 0 8px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.bt-bronnen input:checked+span{color:var(--ink);border-bottom-color:var(--blauw)}
+.bt-bronnen input:focus-visible+span,.bt-zoekin input:focus-visible+span{outline:2px solid var(--blauw);outline-offset:2px}
+.bt-qwrap{position:relative}
+#btQ{width:100%;font:15px/1.3 "Plus Jakarta Sans",Arial,sans-serif;padding:9px 34px 9px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+#btQ:focus{outline:2px solid var(--blauw);outline-offset:1px}
+#btQ::-webkit-search-cancel-button{display:none}
+#btQx{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;border-radius:3px;display:none}
+#btQx:hover{background:#E3EBF2;color:var(--ink)}
+.bt-zoekin{display:flex;gap:16px;margin:10px 0 0;font-size:13px}
+.bt-zoekin span{color:var(--muted)}
+.bt-zoekin input:checked+span{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--blauw)}
+.bt-qs{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.bt-qs:empty{display:none}
+
+.bt-lijst ul{list-style:none;margin:0;padding:0}
+.bt-lijst nav>ul:first-child a{font-weight:600}
+.bt-lijst .grp{margin:20px 8px 4px;font-size:13px;font-weight:700;color:var(--ink)}
+.bt-lijst a{display:block;font-size:14px;line-height:1.35;padding:5px 8px;border-radius:3px;color:#2E4359;text-decoration:none}
+.bt-lijst a:hover,.bt-lijst a:focus-visible{background:#E8EEF4;outline:none}
+.bt-lijst a.on{background:#E1EAF3;color:var(--ink);font-weight:600}
+.bt-lijst a .n{float:right;font-size:13px;font-weight:600;color:var(--muted);margin-left:8px}
+
+/* ---------- Inhoud: toelichting ---------- */
+.bt-zoekt .legend{display:none}
+.bt-view .legend{padding:0 0 36px;border-bottom:1px solid var(--line)}
+.bt-view .legend h1{font-size:32px;font-weight:700;line-height:1.2;color:var(--ink);margin:0}
+.bt-view .legend h2{font-size:24px;font-weight:600;color:var(--blauw);margin:24px 0 16px}
+.bt-view .legend p{margin:0 0 16px;max-width:72ch}
+.bt-view .legend>ul{margin:0 0 16px;padding-left:24px;max-width:72ch}
+.bt-view .legend table{max-width:640px}
+.bt-view .sw{width:56px}
+.bt-view .legend td.k{background:var(--key)}.bt-view .legend td.e{background:var(--ext)}.bt-view .legend td.o{background:var(--old)}
+.bt-view .ov{columns:3 240px;column-gap:40px}
+.bt-view .ov>div{break-inside:avoid}
+.bt-view .ov h3{font-size:18px;font-weight:600;margin:0 0 6px;padding-top:4px}
+.bt-view .ov ul{margin:0 0 20px;padding-left:24px}
+.bt-view .ov li{margin:2px 0}
+.bt-view .ov a{color:var(--blauw)}
+.bt-view .ov a.ext{color:var(--muted)}
+.bt-view .na{font-size:13px;color:var(--muted)}
+
+/* ---------- Inhoud: tabellen ---------- */
+.bt-view .gtitle{font-size:24px;line-height:1.2;font-weight:700;color:var(--blauw);margin:72px 0 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.bt-view .tbl{padding:40px 0 16px}
+.bt-view .tbl h3{font-size:18px;line-height:1.3;font-weight:700;color:var(--ink);margin:0 0 8px}
+.bt-view .tbl p{margin:0 0 16px;max-width:72ch}
+.bt-view .model{margin:-6px 0 16px;font-size:14px;color:var(--muted)}
+.bt-view .model code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.bt-view .scroll{overflow-x:auto}
+.bt-view table{border-collapse:collapse;width:100%;max-width:860px;font-size:15px;margin-top:8px}
+.bt-view thead{position:static}
+.bt-view thead th:first-child{width:auto}
+.bt-view thead th{background:var(--blauw) !important;color:#fff !important;text-align:left;font-size:15px !important;font-weight:600 !important;text-transform:none;letter-spacing:0;white-space:normal;
+  padding:9px 12px !important;border:0;border-bottom:1px solid var(--line) !important}
+.bt-view tbody tr{cursor:auto}
+.bt-view tbody td{padding:10px 12px !important;border:0;border-bottom:1px solid #DCE4EC !important;vertical-align:top;color:var(--ink);font-size:15px;background:#fff}
+.bt-view tbody tr:hover td{background:#fff !important}
+.bt-view tbody tr.key td,.bt-view tbody tr.key:hover td{background:var(--key) !important}
+.bt-view tbody tr.ext td,.bt-view tbody tr.ext:hover td{background:var(--ext) !important}
+.bt-view .tbl td:first-child{font-weight:600;white-space:nowrap;width:34%}
+.bt-view .tbl td:nth-child(2){color:var(--muted);font-size:14px;white-space:nowrap;width:120px}
+.bt-view .tbl td:nth-child(3){overflow-wrap:anywhere}
+.bt-view td b{font-weight:600}
+.bt-view td ul{margin:6px 0 2px;padding-left:18px;font-size:14px;line-height:1.45}
+.bt-view td li{margin:1px 0;break-inside:avoid}
+.bt-view td ul.bt-lang{columns:2 170px;column-gap:24px}
+.bt-view mark{background:#FDE2A7;color:inherit;border-radius:3px;padding:0 1px}
+.bt-view mark.cur{background:#FBAD18}
+.bt-leeg{display:none;color:var(--muted);padding:24px 0}
+
+/* ---------- Kleinere schermen ---------- */
+@media (max-width:900px){
+  .bt-kies{padding:32px 16px}
+  .bt-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .bt-zij{border-right:0;border-bottom:1px solid var(--line)}
+  .bt-lijst{max-height:240px}
+  .bt-inhoud{padding:24px 16px 64px}
+  .bt-view .tbl td:first-child{white-space:normal;overflow-wrap:anywhere;width:auto}
+}
