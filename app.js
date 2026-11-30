@@ -1903,7 +1903,7 @@ function openDashFromHome(id) {
    vóórdat deze code draait.
    ==================================================================== */
 const BASE_PATH = '/definitiecatalogus-medemblik';
-const TAB_SLUGS = { home: '', definities: 'definities', processen: 'processen', datavelden: 'datavelden', dashboards: 'dashboards' };
+const TAB_SLUGS = { home: '', definities: 'definities', processen: 'processen', datavelden: 'datavelden', dashboards: 'dashboards', brontabellen: 'brontabellen' };
 const SLUG_TABS = Object.fromEntries(Object.entries(TAB_SLUGS).filter(([k]) => k !== 'home').map(([k, v]) => [v, k]));
 
 function urlForTab(tab) {
@@ -1928,6 +1928,7 @@ function switchMainTab(tab) {
     processen: 'view-processen',
     datavelden: 'view-datavelden',
     dashboards: 'view-dashboards',
+    brontabellen: 'view-brontabellen',
   };
   Object.entries(views).forEach(([key, viewId]) => {
     const el = document.getElementById(viewId);
@@ -1935,18 +1936,20 @@ function switchMainTab(tab) {
     const isActive = key === tab;
     if (el.classList.contains('placeholder-view')) {
       el.classList.toggle('active', isActive);
-    } else if (el.classList.contains('dv-view') || el.classList.contains('dash-view') || el.classList.contains('proc-view')) {
+    } else if (el.classList.contains('dv-view') || el.classList.contains('dash-view') || el.classList.contains('proc-view') || el.classList.contains('bt-view')) {
       el.classList.toggle('active', isActive);
     } else {
       el.style.display = isActive ? 'flex' : 'none';
     }
   });
-  ['navHome','navDefinities','navProcessen','navDatavelden','navDashboards'].forEach(navId => {
+  ['navHome','navDefinities','navProcessen','navDatavelden','navDashboards','navBrontabellen'].forEach(navId => {
     document.getElementById(navId).classList.remove('active');
   });
-  const navMap = { home:'navHome', definities:'navDefinities', processen:'navProcessen', datavelden:'navDatavelden', dashboards:'navDashboards' };
+  const navMap = { home:'navHome', definities:'navDefinities', processen:'navProcessen', datavelden:'navDatavelden', dashboards:'navDashboards', brontabellen:'navBrontabellen' };
   document.getElementById(navMap[tab]).classList.add('active');
   renderHeaderCounts();
+  // Brontabellen worden pas ingelezen als je het tabblad opent (brontabellen.js)
+  if (tab === 'brontabellen' && typeof openBrontabellen === 'function') openBrontabellen();
   const newUrl = urlForTab(tab);
   if (location.pathname !== newUrl) {
     history.pushState({ tab }, '', newUrl);
