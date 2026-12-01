@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/definitiecatalogus-medemblik/style.css">
 <link rel="stylesheet" href="/definitiecatalogus-medemblik/brontabellen.css">
+<link rel="stylesheet" href="/definitiecatalogus-medemblik/openbaar.css">
 </head>
 <body data-tab="home">
 <svg class="lijncirkel-top" aria-hidden="true" viewBox="0 0 200 200"><defs><clipPath id="lc-home"><circle cx="100" cy="100" r="100"/></clipPath><mask id="lm-home"><rect width="200" height="200" fill="#fff"/><circle cx="100" cy="100" r="52" fill="#000"/></mask></defs><g clip-path="url(#lc-home)" mask="url(#lm-home)" stroke="#008D4D" stroke-width="6"><line x1="-210" y1="210" x2="0" y2="0"/><line x1="-194" y1="210" x2="16" y2="0"/><line x1="-178" y1="210" x2="32" y2="0"/><line x1="-162" y1="210" x2="48" y2="0"/><line x1="-146" y1="210" x2="64" y2="0"/><line x1="-130" y1="210" x2="80" y2="0"/><line x1="-114" y1="210" x2="96" y2="0"/><line x1="-98" y1="210" x2="112" y2="0"/><line x1="-82" y1="210" x2="128" y2="0"/><line x1="-66" y1="210" x2="144" y2="0"/><line x1="-50" y1="210" x2="160" y2="0"/><line x1="-34" y1="210" x2="176" y2="0"/><line x1="-18" y1="210" x2="192" y2="0"/><line x1="-2" y1="210" x2="208" y2="0"/><line x1="14" y1="210" x2="224" y2="0"/><line x1="30" y1="210" x2="240" y2="0"/><line x1="46" y1="210" x2="256" y2="0"/><line x1="62" y1="210" x2="272" y2="0"/><line x1="78" y1="210" x2="288" y2="0"/><line x1="94" y1="210" x2="304" y2="0"/><line x1="110" y1="210" x2="320" y2="0"/><line x1="126" y1="210" x2="336" y2="0"/><line x1="142" y1="210" x2="352" y2="0"/><line x1="158" y1="210" x2="368" y2="0"/><line x1="174" y1="210" x2="384" y2="0"/><line x1="190" y1="210" x2="400" y2="0"/><line x1="206" y1="210" x2="416" y2="0"/></g></svg>
@@ -57,6 +58,10 @@
     <button class="hdr-nav-btn" id="navBrontabellen" onclick="switchMainTab('brontabellen')">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9.5h18M9 9.5V20"></path></svg>
       Brontabellen
+    </button>
+    <button class="hdr-nav-btn" id="navOpenbaar" onclick="switchMainTab('openbaar')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"></path></svg>
+      Openbare data
     </button>
   </div>
 
@@ -260,13 +265,13 @@
 
   <div class="proc-content home-content">
     <div class="home-hero">
-      <div class="home-title">Definitiecatalogus Sociaal Domein</div>
-      <div class="home-sub">Eén centrale plek voor de betekenis van begrippen binnen het sociaal domein, de processen waarin ze gebruikt worden, de onderliggende datavelden en de dashboards die er al op gebouwd zijn.</div>
+      <div class="home-title">Datacatalogus Sociaal Domein</div>
+      <div class="home-sub">Eén centrale plek voor de betekenis van begrippen binnen het sociaal domein, de processen waarin ze gebruikt worden, de onderliggende datavelden en brontabellen, de dashboards die er al op gebouwd zijn, en openbare cijfers over de kernen van Medemblik.</div>
 
       <div class="home-search-wrap">
         <div class="home-search-input-row">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="homeSearch" placeholder="Zoek een begrip, dataveld, proces of dashboard…" oninput="renderHomeSearch()" autocomplete="off">
+          <input type="text" id="homeSearch" placeholder="Zoek een begrip, dataveld, proces, dashboard of onderwerp…" oninput="renderHomeSearch()" autocomplete="off">
         </div>
         <div class="home-search-results" id="homeSearchResults"></div>
       </div>
@@ -320,11 +325,29 @@
         </div>
         <svg class="home-tile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
       </div>
+      <div class="home-tile" data-home-tile="brontabellen" style="--tile-c:#16BECF;">
+        <div class="home-tile-num" id="homeCountBron">—</div>
+        <div class="home-tile-body">
+          <div class="home-tile-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9.5h18M9 9.5V20"></path></svg>Brontabellen</div>
+          <div class="home-tile-desc">Tabellen en kolommen van MensCentraal en de PDC.</div>
+        </div>
+        <svg class="home-tile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+      </div>
     </div>
+
+    <button type="button" class="home-od" data-home-tile="openbaar">
+      <span class="home-od-tekst">
+        <span class="home-od-kop"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"></path></svg>Openbare data</span>
+        <p>Cijfers over de zestien kernen van Medemblik uit openbare bronnen van CBS, RIVM en politie. Per onderwerp een interactieve rapportage, naast het gemiddelde van de hele gemeente.</p>
+        <span class="home-od-ond" id="homeOdOnd"></span>
+        <span class="home-od-naar">Naar openbare data →</span>
+      </span>
+      <span class="home-od-foto" role="img" aria-label="Mistig weiland in de polder"></span>
+    </button>
 
     <div class="home-about">
       <div class="home-about-label">Over deze catalogus</div>
-      <div class="home-about-text">De inhoud komt rechtstreeks uit Google Sheets en wordt bijgewerkt zodra het Sheet wijzigt. Herlaad de pagina om de nieuwste stand op te halen. Gebruik de zoekbalk hierboven om direct naar een begrip, dataveld, proces of dashboard te springen, of klik op een tegel om te bladeren.</div>
+      <div class="home-about-text">De eigen gegevens komen uit Google Sheets en worden bijgewerkt zodra het Sheet wijzigt. Openbare data komt uit CBS, RIVM en politie. Herlaad de pagina om de nieuwste stand op te halen. Gebruik de zoekbalk hierboven om direct naar een begrip, dataveld, proces of dashboard te springen, of klik op een tegel om te bladeren.</div>
     </div>
   </div>
 </div>
@@ -485,6 +508,28 @@
   </div>
 </div>
 
+
+<!-- ============== OPENBARE DATA ============== -->
+<!-- Tegels per onderwerp. Een onderwerp opent in een afgeschermd kader (iframe met sandbox):
+     het kan niets buiten zichzelf lezen of aanpassen en haalt niets van internet (eigen CSP). -->
+<div id="view-openbaar" class="od-view">
+  <div class="od-home" id="odHome">
+    <section class="od-kop">
+      <div class="od-wrap">
+        <h1>Openbare data</h1>
+        <p>Cijfers over de zestien kernen van Medemblik uit openbare bronnen van CBS, RIVM en politie. Kies een onderwerp.</p>
+      </div>
+    </section>
+    <div class="od-wrap">
+      <div class="od-tegels" id="odTegels"></div>
+      <p class="od-noot">Nieuwe onderwerpen komen hier één voor één bij. De cijfers staan nu in de site zelf; later komen ze uit Google Sheets.</p>
+    </div>
+  </div>
+  <div class="od-sub" id="odSub" hidden>
+    <iframe id="odFrame" title="Openbare data: Bevolking" sandbox="allow-scripts"></iframe>
+  </div>
+</div>
+
 <!-- Dashboard detail-popup -->
 <div class="dash-modal-overlay" id="dashModalOverlay" onclick="if(event.target===this) closeDashModal()">
   <div class="dash-modal">
@@ -533,6 +578,7 @@
 
 <script src="/definitiecatalogus-medemblik/app.js"></script>
 <script src="/definitiecatalogus-medemblik/brontabellen.js"></script>
+<script src="/definitiecatalogus-medemblik/openbaar.js"></script>
 <script>
 /* Kaart op Home: kleur en plaatsnamen rond de muis */
 (function(){
