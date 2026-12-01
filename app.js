@@ -1818,6 +1818,8 @@ function renderHomeTiles() {
   numProc.textContent = procEntries.length || '—';
   numDv.textContent = dvEntries.length || '—';
   numDash.textContent = dashEntries.length || '—';
+  const nb = document.getElementById('homeCountBron'); if (nb) nb.textContent = '2';
+
 }
 
 /* Catalogusbrede zoekfunctie: doorzoekt alle vier datasets tegelijk en
@@ -1837,7 +1839,8 @@ function renderHomeSearch() {
   const procs = procEntries.filter(p => `${p.naam} ${p.team} ${p.desc}`.toLowerCase().includes(q)).slice(0, MAX);
   const dashes = dashEntries.filter(d => `${d.name} ${d.team} ${d.desc}`.toLowerCase().includes(q)).slice(0, MAX);
 
-  if (!defs.length && !dvs.length && !procs.length && !dashes.length) {
+  const ods = (typeof OD_ONDERWERPEN !== 'undefined' ? OD_ONDERWERPEN : []).filter(o => `${o.naam} ${o.tekst} ${o.zoek || ''}`.toLowerCase().includes(q)).slice(0, MAX);
+  if (!defs.length && !dvs.length && !procs.length && !dashes.length && !ods.length) {
     wrap.innerHTML = `<div class="home-result-empty">Niets gevonden voor "${escHtml(q)}".</div>`;
     wrap.classList.add('show');
     return;
@@ -1848,6 +1851,11 @@ function renderHomeSearch() {
     : '';
 
   wrap.innerHTML =
+    group('Openbare data', ods, o => `
+      <div class="home-result-item" ${o.open ? `data-home-od="${o.id}"` : 'aria-disabled="true" style="opacity:.6;cursor:default"'}>
+        <span class="home-result-term">${hlHtml(o.naam, q)}</span>
+        <span class="bdg ${o.open ? 'bdg-vastgesteld' : 'bdg-leeg'}">${o.open ? 'Beschikbaar' : 'In voorbereiding'}</span>
+      </div>`) +
     group('Definities', defs, e => `
       <div class="home-result-item" data-home-def="${escHtml(e.id)}">
         <span class="home-result-term">${hlHtml(e.term, q)}</span>
@@ -1903,7 +1911,7 @@ function openDashFromHome(id) {
    vóórdat deze code draait.
    ==================================================================== */
 const BASE_PATH = '/definitiecatalogus-medemblik';
-const TAB_SLUGS = { home: '', definities: 'definities', processen: 'processen', datavelden: 'datavelden', dashboards: 'dashboards', brontabellen: 'brontabellen' };
+const TAB_SLUGS = { home: '', definities: 'definities', processen: 'processen', datavelden: 'datavelden', dashboards: 'dashboards', brontabellen: 'brontabellen', openbaar: 'openbare-data' };
 const SLUG_TABS = Object.fromEntries(Object.entries(TAB_SLUGS).filter(([k]) => k !== 'home').map(([k, v]) => [v, k]));
 
 function urlForTab(tab) {
@@ -1912,7 +1920,7 @@ function urlForTab(tab) {
 function tabFromLocation() {
   let path = location.pathname;
   if (path.indexOf(BASE_PATH) === 0) path = path.slice(BASE_PATH.length);
-  path = path.replace(/^\/+|\/+$/g, '').toLowerCase();
+  path = path.replace(/^\/+|\/+$/g, '').toLowerCase().split('/')[0]; // /openbare-data/bevolking -> openbare-data
   return SLUG_TABS[path] || 'home';
 }
 
@@ -1929,6 +1937,7 @@ function switchMainTab(tab) {
     datavelden: 'view-datavelden',
     dashboards: 'view-dashboards',
     brontabellen: 'view-brontabellen',
+    openbaar: 'view-openbaar',
   };
   Object.entries(views).forEach(([key, viewId]) => {
     const el = document.getElementById(viewId);
@@ -1936,23 +1945,25 @@ function switchMainTab(tab) {
     const isActive = key === tab;
     if (el.classList.contains('placeholder-view')) {
       el.classList.toggle('active', isActive);
-    } else if (el.classList.contains('dv-view') || el.classList.contains('dash-view') || el.classList.contains('proc-view') || el.classList.contains('bt-view')) {
+    } else if (el.classList.contains('dv-view') || el.classList.contains('dash-view') || el.classList.contains('proc-view') || el.classList.contains('bt-view') || el.classList.contains('od-view')) {
       el.classList.toggle('active', isActive);
     } else {
       el.style.display = isActive ? 'flex' : 'none';
     }
   });
-  ['navHome','navDefinities','navProcessen','navDatavelden','navDashboards','navBrontabellen'].forEach(navId => {
+  ['navHome','navDefinities','navProcessen','navDatavelden','navDashboards','navBrontabellen','navOpenbaar'].forEach(navId => {
     document.getElementById(navId).classList.remove('active');
   });
-  const navMap = { home:'navHome', definities:'navDefinities', processen:'navProcessen', datavelden:'navDatavelden', dashboards:'navDashboards', brontabellen:'navBrontabellen' };
+  const navMap = { home:'navHome', definities:'navDefinities', processen:'navProcessen', datavelden:'navDatavelden', dashboards:'navDashboards', brontabellen:'navBrontabellen', openbaar:'navOpenbaar' };
   document.getElementById(navMap[tab]).classList.add('active');
   renderHeaderCounts();
   // Brontabellen worden pas ingelezen als je het tabblad opent (brontabellen.js)
   if (tab === 'brontabellen' && typeof openBrontabellen === 'function') openBrontabellen();
+  // Openbare data: tegels of een onderwerp (openbaar.js)
+  if (tab === 'openbaar' && typeof openOpenbaar === 'function') openOpenbaar();
   const newUrl = urlForTab(tab);
-  if (location.pathname !== newUrl) {
-    history.pushState({ tab }, '', newUrl);
+  if (location.pathname !== newUrl && !location.pathname.startsWith(newUrl + '/')) {
+    try { history.pushState({ tab }, '', newUrl); } catch (e) { /* los bestand: geen adresbalk */ }
   }
 }
 
@@ -2058,6 +2069,8 @@ function initInteractions() {
   // Home: navigatietegels + catalogusbrede zoekresultaten
   document.getElementById('view-home').addEventListener('click', ev => {
     const t = ev.target;
+    const odr = t.closest('[data-home-od]');
+    if (odr) { if (typeof odPad === 'function') { odPad(odr.dataset.homeOd); } switchMainTab('openbaar'); if (typeof odToon === 'function') odToon(odr.dataset.homeOd); return; }
     const tile = t.closest('[data-home-tile]');
     if (tile) { switchMainTab(tile.dataset.homeTile); return; }
     const def = t.closest('[data-home-def]');
